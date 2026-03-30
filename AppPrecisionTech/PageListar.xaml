@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPrecisionTech.PageListar">
+    <ContentPage.Content>
+        <StackLayout Orientation="Vertical" Padding="10">
+            <Label Text="Registros de produção" 
+                   FontSize="40" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   HorizontalTextAlignment="Center"/>
+
+            <ScrollView>
+                <ListView x:Name="lsvRegistroProducao" 
+                          ItemSelected="lsvRegistroProducao_ItemSelected"
+                          HasUnevenRows="True"
+                          BackgroundColor="#F2F2F2"
+                          SeparatorVisibility="None"
+                          >
+                    <ListView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <ViewCell >
+                                <Frame Padding="0" HasShadow="True" Margin="0, 7" CornerRadius="10" BackgroundColor="White">
+
+                                    <StackLayout Spacing="0">
+
+
+                                        <BoxView HeightRequest="4"
+                                            BackgroundColor="#00758f" />
+
+
+                                        <StackLayout Padding="10">
+                                            <Label Text="{Binding maquina_id}"
+                                               FontAttributes="Bold"
+                                               FontSize="Medium" />
+                                            <Label Text="{Binding pecas_boas, StringFormat='{0} peças boas'}"
+                                               FontAttributes="Bold"
+                                               FontSize="Small" />
+                                            <Label Text="{Binding pecas_defeituosas, StringFormat='{0} peças defeituosas'}"
+                                               FontAttributes="Bold"
+                                               FontSize="Medium" />
+                                        </StackLayout>
+
+                                    </StackLayout>
+
+                                </Frame>
+
+                            </ViewCell>
+
+                        </DataTemplate>
+
+                    </ListView.ItemTemplate>
+
+                </ListView>
+            </ScrollView>
+        </StackLayout>
+    </ContentPage.Content>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" x:Name="btnNovo" Priority="0" Order="Primary" Clicked="btnNovo_Clicked" />
+    </ContentPage.ToolbarItems>
+</ContentPage>

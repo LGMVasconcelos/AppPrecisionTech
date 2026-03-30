@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPrecisionTech.PageUpDel" Title="Cadastro">
+    <ContentPage.Content>
+        <StackLayout Margin="10">
+            <Label Text="Id da máquina" TextColor="#00758f" FontAttributes="Bold"/>
+            <Entry x:Name="txtMaquinaId" Keyboard="Numeric"/>
+            <Label Text="Peças boas da máquina" TextColor="#00758f" FontAttributes="Bold"/>
+            <Entry x:Name="txtPecasBoas" Keyboard="Numeric"/>
+            <Label Text="Peças defeituosas da máquina" TextColor="#00758f" FontAttributes="Bold"/>
+            <Entry x:Name="txtPecasDefeituosas" Keyboard="Numeric"/>
+            <Label Text="Status da máquina" TextColor="#00758f" FontAttributes="Bold"/>
+            <Picker x:Name="pStatus">
+                <Picker.Items>
+                    <x:String>Operando</x:String>
+                    <x:String>Parada</x:String>
+                </Picker.Items>
+            </Picker>
+            <StackLayout Orientation="Horizontal">
+                <Button Text="Atualizar" CornerRadius="10" BackgroundColor="#00758f" TextColor="White" x:Name="btnAtualizar" Clicked="btnAtualizar_Clicked" Margin="5"/>
+                <Button Text="Excluir" CornerRadius="10" BackgroundColor="#8f0000" TextColor="White" x:Name="btnExcluir" Clicked="btnExcluir_Clicked" Margin="5"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
